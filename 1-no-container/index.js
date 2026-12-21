@@ -2,7 +2,7 @@ const cluster = require('cluster');
 const http = require('http');
 const numCPUs = require('os').cpus().length;
 
-if (cluster.isMaster) {
+if (cluster.isPrimary) {
   console.log(`Leader ${process.pid} is running`);
 
   // Fork workers.
@@ -14,7 +14,7 @@ if (cluster.isMaster) {
     console.log(`worker ${worker.process.pid} died`);
   });
 } else {
-  require('./server.js');
+  require('./server.js').listen(Number(process.env.PORT) || 3000);
 
   console.log(`Worker ${process.pid} started`);
 }
