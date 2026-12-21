@@ -1,9 +1,10 @@
 {
   "dependencies": {
-    "koa": "^1.2.5",
-    "koa-router": "^5.4.0"
+    "koa": "^3.3.1",
+    "@koa/router": "^15.2.0"
   },
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test"
   }
 }

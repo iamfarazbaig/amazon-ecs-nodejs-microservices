@@ -1,35 +1,36 @@
-const app = require('koa')();
-const router = require('koa-router')();
+const Koa = require('koa');
+const app = new Koa();
+const Router = require('@koa/router');
+const router = new Router();
 const db = require('./db.json');
 
 // Log requests
-app.use(function *(next){
+app.use(async function (ctx, next) {
   const start = new Date;
-  yield next;
+  await next();
   const ms = new Date - start;
-  console.log('%s %s - %s', this.method, this.url, ms);
+  console.log('%s %s - %s', ctx.method, ctx.url, ms);
 });
 
-router.get('/api/users', function *(next) {
-  this.body = db.users;
+router.get('/api/users', async function (ctx) {
+  ctx.body = db.users;
 });
 
-router.get('/api/users/:userId', function *(next) {
-  const id = parseInt(this.params.userId);
-  this.body = db.users.find((user) => user.id == id);
+router.get('/api/users/:userId', async function (ctx) {
+  const id = parseInt(ctx.params.userId);
+  ctx.body = db.users.find((user) => user.id == id);
 });
 
-router.get('/api/', function *() {
-  this.body = "API ready to receive requests";
+router.get('/api/', async function (ctx) {
+  ctx.body = "API ready to receive requests";
 });
 
-router.get('/', function *() {
-  this.body = "Ready to receive requests";
+router.get('/', async function (ctx) {
+  ctx.body = "Ready to receive requests";
 });
 
 app.use(router.routes());
 app.use(router.allowedMethods());
 
-app.listen(3000);
-
-console.log('Worker started');
+if (require.main === module) app.listen(Number(process.env.PORT) || 3000);
+module.exports = app;
